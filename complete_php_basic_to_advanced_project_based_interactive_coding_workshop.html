@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete PHP Basic to Advanced Project-Based Interactive Coding Workshop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', '"Inter"', 'system-ui', 'sans-serif'],
+            display: ['"Inter"', '"Hind Siliguri"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          colors: {
+            slatebg: {
+              950: '#050811',
+              900: '#090f1d',
+              850: '#0d1528',
+              800: '#121d36',
+              700: '#1b2b4e'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #050811;
+      color: #e2e8f0;
+      font-family: 'Hind Siliguri', 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    code, pre, textarea.code-box {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #090f1d; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slatebg-950 text-slate-100 selection:bg-violet-500/30 selection:text-violet-200">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 h-16 bg-slatebg-900/95 backdrop-blur border-b border-slate-800/90 px-3 sm:px-5 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button id="toggleSidebarBtn" type="button" aria-label="Toggle Sidebar"
+        class="p-2.5 rounded-xl bg-slatebg-800 hover:bg-slatebg-700 border border-slate-700/80 text-slate-200 transition flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 via-indigo-500 to-cyan-400 text-white font-display font-extrabold flex items-center justify-center text-xs shadow-lg shadow-violet-500/20 shrink-0">
+          PHP
+        </div>
+        <div class="truncate">
+          <h1 class="font-display font-bold text-sm sm:text-base text-white truncate">
+            PHP Basic to Advanced <span class="hidden md:inline text-slate-400 font-normal">— LMS Coding Workshop</span>
+          </h1>
+          <p class="text-[11px] text-slate-400 truncate">
+            Core PHP + MySQL + OOP + REST API + Laravel • Shoaib Mahamud
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Navigation Controls -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <div class="hidden xl:flex items-center gap-2 bg-slatebg-850 border border-slate-800 px-3 py-1.5 rounded-xl">
+        <span class="text-xs text-slate-400">Mastered/Done:</span>
+        <span id="topProgressText" class="text-xs font-mono font-bold text-emerald-400">0%</span>
+        <div class="w-24 h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="topProgressBar" class="h-full bg-gradient-to-r from-violet-500 via-indigo-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <button id="viewDashboardBtn" type="button" data-view-switch="dashboard"
+        class="px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-violet-600 hover:bg-violet-500 text-white transition">
+        📊 ড্যাশবোর্ড
+      </button>
+
+      <button id="viewSlideBtn" type="button" data-view-switch="slide"
+        class="px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-slatebg-800 hover:bg-slatebg-700 border border-slate-700 text-amber-300 transition">
+        📘 স্লাইড
+      </button>
+
+      <button id="viewTrackerBtn" type="button" data-view-switch="tracker"
+        class="hidden sm:inline-flex px-3 py-2 rounded-xl text-xs font-bold bg-slatebg-800 hover:bg-slatebg-700 border border-slate-700 text-cyan-300 transition">
+        📋 Coverage Tracker
+      </button>
+
+      <button id="viewRoadmapBtn" type="button" data-view-switch="roadmap"
+        class="hidden md:inline-flex px-3 py-2 rounded-xl text-xs font-bold bg-slatebg-800 hover:bg-slatebg-700 border border-slate-700 text-emerald-300 transition">
+        🏗️ LMS Roadmap
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex relative min-h-[calc(100vh-4rem)]">
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/65 z-30 hidden lg:hidden"></div>
+
+    <!-- Sidebar Navigation (15 Parts, Topics, Stages, Exams) -->
+    <aside id="sidebar"
+      class="fixed lg:static inset-y-16 left-0 z-30 w-80 max-w-[88vw] bg-slatebg-900 border-r border-slate-800/90 flex flex-col transition-all duration-200 shrink-0">
+      <div class="p-3 border-b border-slate-800 space-y-2 bg-slatebg-900">
+        <input id="sidebarSearchInput" type="text" placeholder="১৫টি Part বা ২৯১টি টপিক খুঁজুন..."
+          class="w-full bg-slatebg-950 border border-slate-700/80 focus:border-violet-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-100 placeholder-slate-500 outline-none transition" />
+        <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+          <button type="button" id="sbTabParts" data-sb-tab="parts"
+            class="py-1.5 px-2 rounded-lg font-bold bg-violet-600 text-white transition">
+            ১৫টি Part
+          </button>
+          <button type="button" id="sbTabStages" data-sb-tab="stages"
+            class="py-1.5 px-2 rounded-lg font-bold bg-slatebg-850 text-slate-400 hover:text-slate-200 border border-slate-800 transition">
+            ১৪টি Stage
+          </button>
+          <button type="button" id="sbTabExams" data-sb-tab="exams"
+            class="py-1.5 px-2 rounded-lg font-bold bg-slatebg-850 text-slate-400 hover:text-slate-200 border border-slate-800 transition">
+            ১৬টি টেস্ট
+          </button>
+        </div>
+      </div>
+
+      <div id="sidebarScrollArea" class="flex-1 overflow-y-auto p-2.5 space-y-2">
+        <!-- Rendered via JS -->
+      </div>
+
+      <div class="p-3 border-t border-slate-800 bg-slatebg-950/80 text-[11px] text-slate-400 flex items-center justify-between">
+        <span id="sidebarCounterLabel">২৯১ Topics</span>
+        <button id="resetAllProgressBtn" type="button"
+          class="text-rose-400 hover:text-rose-300 underline underline-offset-2 transition">
+          রিসেট প্রোগ্রেস
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <main class="flex-1 min-w-0 flex flex-col">
+      <!-- Non-intrusive Status Banner (No alert() / confirm()) -->
+      <div id="statusBanner" class="hidden mx-4 sm:mx-6 mt-4 px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium flex items-center justify-between gap-3">
+        <span id="statusBannerText"></span>
+        <button id="dismissBannerBtn" type="button" class="text-xs px-2 py-0.5 rounded bg-white/10 hover:bg-white/20">বন্ধ</button>
+      </div>
+
+      <!-- Dynamic View Container -->
+      <div id="mainViewContainer" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Mandatory Workshop Footer -->
+      <footer class="mt-auto border-t border-slate-800/90 bg-slatebg-900/90 px-4 sm:px-8 py-5 text-xs text-slate-400">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <p class="text-slate-100 font-semibold">© 2026 Shoaib Mahamud. All Rights Reserved.</p>
+            <p>Designed, Developed &amp; Created by Shoaib Mahamud.</p>
+          </div>
+          <div class="text-[11px] text-slate-400 md:text-right space-y-0.5">
+            <p>PHP, MySQL, Bootstrap 5.3.x, JavaScript (ES6+), Composer ও Laravel স্ব-স্ব মালিকানাধীন।</p>
+            <p>সার্ভার-সাইড PHP কোড চালানোর জন্য লোকাল PHP সার্ভার (যেমন XAMPP / Apache / php -S) প্রয়োজন।</p>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * Complete PHP Basic to Advanced Project-Based Interactive Coding Workshop
+     * Copyright © 2026 Shoaib Mahamud. All Rights Reserved.
+     * Designed, Developed & Created by Shoaib Mahamud.
+     * =========================================================================
+     */
+
+    // -------------------------------------------------------------------------
+    // 1. EXACT 15-PART SYLLABUS (All 291 Topics Preserved in Exact Order)
+    // -------------------------------------------------------------------------
+    const PHP_SYLLABUS_PARTS = [
+      {
+        id: 1,
+        title: "PHP Introduction",
+        bnTitle: "PHP পরিচিতি ও সেটআপ",
+        focus: "Server-side PHP, XAMPP/Apache, Syntax, Tags, Comments, echo & print",
+        topics: [
+          "What is PHP?",
+          "Why Use PHP?",
+          "History of PHP",
+          "PHP Features",
+          "Client-side vs Server-side Programming",
+          "How PHP Works",
+          "PHP Architecture",
+          "PHP Installation",
+          "XAMPP Installation",
+          "Apache Server",
+          "PHP Development Environment",
+          "PHP File Structure",
+          "PHP Syntax",
+          "PHP Tags",
+          "First PHP Program",
+          "PHP Comments",
+          "PHP Output: echo and print"
+        ]
+      },
+      {
+        id: 2,
+        title: "PHP Variables and Data Types",
+        bnTitle: "ভেরিয়েবল, কনস্ট্যান্ট ও ডেটা টাইপ",
+        focus: "Variables, define(), const, Scalar/Compound/Special types, Type Casting",
+        topics: [
+          "Variables",
+          "Variable Declaration",
+          "Variable Naming Rules",
+          "PHP Constants",
+          "define()",
+          "const",
+          "String",
+          "Integer",
+          "Float",
+          "Boolean",
+          "Array",
+          "Object",
+          "NULL",
+          "Resource",
+          "var_dump()",
+          "gettype()",
+          "Type Conversion",
+          "Type Casting"
+        ]
+      },
+      {
+        id: 3,
+        title: "PHP Operators",
+        bnTitle: "অপারেটরসমূহ",
+        focus: "Arithmetic, Assignment, Comparison, Increment/Decrement, Logical, Null Coalescing",
+        topics: [
+          "Arithmetic Operators",
+          "Assignment Operators",
+          "Comparison Operators",
+          "Increment Operators",
+          "Decrement Operators",
+          "Logical Operators",
+          "String Operators",
+          "Array Operators",
+          "Conditional Assignment Operators",
+          "Null Coalescing Operator",
+          "Operator Precedence"
+        ]
+      },
+      {
+        id: 4,
+        title: "Conditional Statements",
+        bnTitle: "কন্ডিশনাল স্টেটমেন্ট",
+        focus: "if, elseif, else, Nested if, switch, match Expression, Ternary, Null Coalescing",
+        topics: [
+          "Conditional Statements",
+          "if",
+          "if else",
+          "if elseif else",
+          "Nested if",
+          "switch",
+          "match Expression",
+          "Ternary Operator",
+          "Null Coalescing Operator",
+          "Practical Conditional Problems"
+        ]
+      },
+      {
+        id: 5,
+        title: "Loops",
+        bnTitle: "লুপসমূহ",
+        focus: "for, while, do while, foreach, Nested Loop, break, continue, Array Loops",
+        topics: [
+          "Loop Introduction",
+          "for Loop",
+          "while Loop",
+          "do while Loop",
+          "foreach Loop",
+          "Nested Loop",
+          "break",
+          "continue",
+          "Loop with Arrays",
+          "Practical Loop Problems"
+        ]
+      },
+      {
+        id: 6,
+        title: "PHP Functions",
+        bnTitle: "ফাংশনসমূহ",
+        focus: "Built-in & User-defined functions, Type/Return declarations, Scope, Variadic & Recursive",
+        topics: [
+          "Functions",
+          "Built-in Functions",
+          "User-defined Functions",
+          "Function Declaration",
+          "Function Calling",
+          "Parameters",
+          "Arguments",
+          "Return Statement",
+          "Default Parameters",
+          "Type Declarations",
+          "Return Type Declaration",
+          "Anonymous Functions",
+          "Arrow Functions",
+          "Variable Scope",
+          "Global Variables",
+          "Static Variables",
+          "Pass by Value",
+          "Pass by Reference",
+          "Variadic Functions",
+          "Recursive Functions"
+        ]
+      },
+      {
+        id: 7,
+        title: "PHP Arrays",
+        bnTitle: "অ্যারে ও অ্যারে ফাংশনসমূহ",
+        focus: "Indexed, Associative, Multidimensional arrays, Sorting, Searching, map/filter/reduce",
+        topics: [
+          "Arrays",
+          "Indexed Arrays",
+          "Associative Arrays",
+          "Multidimensional Arrays",
+          "Accessing Array Elements",
+          "Updating Array Elements",
+          "Adding Array Elements",
+          "Removing Array Elements",
+          "count()",
+          "array_push()",
+          "array_pop()",
+          "array_merge()",
+          "array_slice()",
+          "array_splice()",
+          "array_keys()",
+          "array_values()",
+          "array_search()",
+          "in_array()",
+          "sort()",
+          "rsort()",
+          "asort()",
+          "ksort()",
+          "array_map()",
+          "array_filter()",
+          "array_reduce()"
+        ]
+      },
+      {
+        id: 8,
+        title: "PHP Strings, Numbers and Dates",
+        bnTitle: "String, Number ও Date/Time",
+        focus: "String functions, explode/implode, number_format, round/ceil/floor, date/DateTime",
+        topics: [
+          "String Introduction",
+          "Single and Double Quotes",
+          "String Concatenation",
+          "String Length",
+          "strlen()",
+          "str_word_count()",
+          "strrev()",
+          "strpos()",
+          "str_replace()",
+          "strtolower()",
+          "strtoupper()",
+          "trim()",
+          "explode()",
+          "implode()",
+          "substr()",
+          "number_format()",
+          "round()",
+          "ceil()",
+          "floor()",
+          "Date and Time",
+          "date()",
+          "time()",
+          "strtotime()",
+          "DateTime Class"
+        ]
+      },
+      {
+        id: 9,
+        title: "PHP Forms and Superglobals",
+        bnTitle: "HTML ফর্ম ও PHP Superglobals",
+        focus: "GET/POST, $_GET, $_POST, $_REQUEST, $_SERVER, $_FILES, Validation, File Upload",
+        topics: [
+          "HTML Forms with PHP",
+          "GET Method",
+          "POST Method",
+          "GET vs POST",
+          "Form Data Processing",
+          "$_GET",
+          "$_POST",
+          "$_REQUEST",
+          "$_SERVER",
+          "$_FILES",
+          "$_COOKIE",
+          "$_SESSION",
+          "$_ENV",
+          "Form Validation",
+          "Required Field Validation",
+          "Email Validation",
+          "Password Validation",
+          "filter_var()",
+          "htmlspecialchars()",
+          "File Upload",
+          "Multiple File Upload",
+          "Form Error Handling"
+        ]
+      },
+      {
+        id: 10,
+        title: "PHP File Handling and Database",
+        bnTitle: "ফাইল হ্যান্ডলিং ও MySQL ডেটাবেস ডিজাইন",
+        focus: "fopen/fread/fwrite, file_get_contents, MySQL, SQL, JOIN, Keys & Relationships",
+        topics: [
+          "File Handling",
+          "fopen()",
+          "fread()",
+          "fwrite()",
+          "fclose()",
+          "file_get_contents()",
+          "file_put_contents()",
+          "file_exists()",
+          "unlink()",
+          "Directory Handling",
+          "Database Introduction",
+          "MySQL Introduction",
+          "PHP and MySQL Connection",
+          "Database Creation",
+          "Table Creation",
+          "SQL Introduction",
+          "INSERT",
+          "SELECT",
+          "UPDATE",
+          "DELETE",
+          "WHERE",
+          "ORDER BY",
+          "LIMIT",
+          "JOIN",
+          "Primary Key",
+          "Foreign Key",
+          "Database Relationships"
+        ]
+      },
+      {
+        id: 11,
+        title: "PHP and MySQL CRUD System",
+        bnTitle: "PHP ও MySQL CRUD সিস্টেম",
+        focus: "CRUD, Search, Filter, Pagination, Prepared Statements, PDO vs MySQLi, Transactions",
+        topics: [
+          "CRUD Introduction",
+          "Database Connection",
+          "Insert Data",
+          "Display Data",
+          "Update Data",
+          "Delete Data",
+          "Search Data",
+          "Filter Data",
+          "Pagination",
+          "Data Validation",
+          "Prepared Statements",
+          "PDO Introduction",
+          "MySQLi Introduction",
+          "PDO vs MySQLi",
+          "Database Error Handling",
+          "Transaction Management"
+        ]
+      },
+      {
+        id: 12,
+        title: "PHP Sessions, Cookies and Authentication",
+        bnTitle: "সেশন, কুকিজ ও অথেনটিকেশন",
+        focus: "Session, Cookie, Login/Register/Logout, password_hash/verify, Role-Based Access",
+        topics: [
+          "Session Introduction",
+          "Session Creation",
+          "Session Variables",
+          "session_start()",
+          "session_destroy()",
+          "Cookie Introduction",
+          "Cookie Creation",
+          "Cookie Reading",
+          "Cookie Deletion",
+          "Session vs Cookie",
+          "User Registration",
+          "User Login",
+          "User Logout",
+          "Password Hashing",
+          "password_hash()",
+          "password_verify()",
+          "Remember Me Functionality",
+          "Role-Based Authentication",
+          "Admin and User Dashboard",
+          "Access Control"
+        ]
+      },
+      {
+        id: 13,
+        title: "Object-Oriented PHP (OOP)",
+        bnTitle: "অবজেক্ট-ওরিয়েন্টেড PHP (OOP)",
+        focus: "Class, Object, Constructor/Destructor, Inheritance, Encapsulation, Traits, DI",
+        topics: [
+          "OOP Introduction",
+          "Class",
+          "Object",
+          "Properties",
+          "Methods",
+          "Constructor",
+          "Destructor",
+          "$this Keyword",
+          "Access Modifiers",
+          "Public",
+          "Private",
+          "Protected",
+          "Inheritance",
+          "Method Overriding",
+          "Encapsulation",
+          "Abstraction",
+          "Polymorphism",
+          "Interfaces",
+          "Abstract Classes",
+          "Traits",
+          "Static Properties",
+          "Static Methods",
+          "Namespaces",
+          "Autoloading",
+          "Magic Methods",
+          "Type Declarations",
+          "Dependency Injection"
+        ]
+      },
+      {
+        id: 14,
+        title: "Advanced PHP and Professional Development",
+        bnTitle: "অ্যাডভান্সড PHP, REST API ও সিকিউরিটি",
+        focus: "Exceptions, JSON, REST API, cURL, Composer, MVC, Security (SQLi/XSS/CSRF), Deploy",
+        topics: [
+          "Error Handling",
+          "Exceptions",
+          "try",
+          "catch",
+          "finally",
+          "Custom Exceptions",
+          "JSON Handling",
+          "PHP REST API",
+          "HTTP Methods",
+          "HTTP Status Codes",
+          "Request and Response",
+          "API Authentication",
+          "cURL",
+          "PHP Mail Introduction",
+          "Composer",
+          "Package Management",
+          "PSR Standards",
+          "MVC Architecture",
+          "Routing",
+          "Middleware",
+          "Environment Variables",
+          "PHP Security",
+          "SQL Injection Prevention",
+          "XSS Prevention",
+          "CSRF Protection",
+          "File Upload Security",
+          "Password Security",
+          "Performance Optimization",
+          "Logging and Debugging",
+          "Deployment"
+        ]
+      },
+      {
+        id: 15,
+        title: "PHP Framework and Real-World Development",
+        bnTitle: "Laravel ফ্রেমওয়ার্ক ও প্রজেক্ট মাইগ্রেশন",
+        focus: "Laravel Routing, Controllers, Blade, Eloquent ORM, Auth, Middleware, API, Deploy",
+        topics: [
+          "PHP Framework Introduction",
+          "Why Use Framework?",
+          "Laravel Introduction",
+          "Laravel Installation",
+          "Laravel Folder Structure",
+          "Laravel Routing",
+          "Controllers",
+          "Blade Templates",
+          "Models",
+          "Migrations",
+          "Eloquent ORM",
+          "Laravel CRUD",
+          "Laravel Validation",
+          "Laravel Authentication",
+          "Laravel Middleware",
+          "Laravel Relationships",
+          "Laravel API",
+          "Laravel File Upload",
+          "Laravel Security",
+          "Laravel Deployment"
+        ]
+      }
+    ];
+
+    const ALL_PHP_TOPICS = [];
+    PHP_SYLLABUS_PARTS.forEach((part) => {
+      part.topics.forEach((topicTitle, idx) => {
+        ALL_PHP_TOPICS.push({
+          id: `php-p${part.id}-t${idx + 1}`,
+          partId: part.id,
+          partTitle: part.title,
+          partBnTitle: part.bnTitle,
+          topicNumber: idx + 1,
+          globalIndex: ALL_PHP_TOPICS.length,
+          title: topicTitle
+        });
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // 2. 14-STAGE LMS PROJECT ROADMAP & 16-PART FINAL ASSESSMENT
+    // -------------------------------------------------------------------------
+    const PROJECT_STAGES = [
+      { stage: 1, title: "Project Planning", bn: "প্রজেক্ট পরিকল্পনা, রোল, পেজ ও ডেটাবেস পরিকল্পনা" },
+      { stage: 2, title: "Software Installation and Setup", bn: "XAMPP, VS Code, Apache, MySQL, phpMyAdmin ও localhost" },
+      { stage: 3, title: "Project Folder Structure", bn: "student-management-system/ ফোল্ডার ও ফাইল কাঠামো" },
+      { stage: 4, title: "Frontend Development", bn: "HTML5, CSS3, Bootstrap 5.3.x ও JS দিয়ে UI তৈরি" },
+      { stage: 5, title: "Core PHP Fundamentals Integration", bn: "Part 1–8 এর ভেরিয়েবল, কন্ডিশন, লুপ, ফাংশন, অ্যারে ও স্ট্রিং" },
+      { stage: 6, title: "Forms and Backend Processing", bn: "GET/POST, Superglobals, Validation ও File Upload" },
+      { stage: 7, title: "Database Design", bn: "Normalized MySQL টেবিল, PK/FK ও ERD সম্পর্ক" },
+      { stage: 8, title: "Database Connection and CRUD", bn: "PDO/MySQLi, Prepared Statements, Search, Filter ও Pagination" },
+      { stage: 9, title: "Authentication and Authorization", bn: "Login, Register, Logout, Session, password_hash ও Role Access" },
+      { stage: 10, title: "Object-Oriented PHP Refactoring", bn: "Class, Object, Inheritance, Traits, Namespaces ও DI" },
+      { stage: 11, title: "Advanced Backend Development", bn: "Exceptions, JSON, REST API, cURL, Composer ও MVC" },
+      { stage: 12, title: "Security Implementation", bn: "SQLi, XSS, CSRF, File Upload ও Session সুরক্ষা" },
+      { stage: 13, title: "Laravel Learning and Project Reimplementation", bn: "Laravel Routing, Controller, Blade, Eloquent ও API" },
+      { stage: 14, title: "Testing and Deployment", bn: "সব ফিচার, রোল ও রেসপন্সিভনেস টেস্ট এবং লাইভ হোস্টিং" }
+    ];
+
+    const FINAL_PHP_TESTS = [
+      "1. PHP Fundamentals Test",
+      "2. Variables and Operators Test",
+      "3. Conditions and Loops Test",
+      "4. Functions and Arrays Test",
+      "5. String and Date Test",
+      "6. Forms and Superglobals Test",
+      "7. File Handling Test",
+      "8. MySQL and SQL Test",
+      "9. CRUD Test",
+      "10. Authentication Test",
+      "11. OOP Test",
+      "12. Advanced PHP Test",
+      "13. API Test",
+      "14. Security Test",
+      "15. Laravel Test",
+      "16. Final Project Evaluation"
+    ];
+
+    const STATUS_LEVELS = ["Not Started", "Learning", "Practicing", "Completed", "Mastered"];
+
+    // -------------------------------------------------------------------------
+    // 3. STATE & LOCAL STORAGE PERSISTENCE
+    // -------------------------------------------------------------------------
+    const STORAGE_KEY = "php_lms_workshop_shoaib_mahamud_v1";
+
+    function loadWorkshopState() {
+      const fallback = {
+        activeView: "dashboard", // "dashboard" | "slide" | "tracker" | "roadmap"
+        activeTopicId: ALL_PHP_TOPICS[0].id,
+        topicStatus: {},       // { [topicId]: "Not Started" | "Learning" | "Practicing" | "Completed" | "Mastered" }
+        completedStages: [],   // [1, 2, ...]
+        completedAssignments: [],
+        examResults: {},       // { [examIdx]: { passed: bool, note: string } }
+        practiceSubmissions: {} // { [topicId]: { code: string, hints: number } }
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return {
+          ...fallback,
+          ...parsed,
+          topicStatus: parsed.topicStatus && typeof parsed.topicStatus === "object" ? parsed.topicStatus : {},
+          completedStages: Array.isArray(parsed.completedStages) ? parsed.completedStages : [],
+          completedAssignments: Array.isArray(parsed.completedAssignments) ? parsed.completedAssignments : [],
+          examResults: parsed.examResults && typeof parsed.examResults === "object" ? parsed.examResults : {},
+          practiceSubmissions: parsed.practiceSubmissions && typeof parsed.practiceSubmissions === "object" ? parsed.practiceSubmissions : {}
+        };
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    let state = loadWorkshopState();
+    let sidebarTab = "parts";
+    let sidebarFilter = "";
+    const openParts = new Set([1]);
+
+    // Multi-tab editor state
+    let editorBuffers = {
+      activeTab: "php", // "php" | "html" | "css" | "js" | "sql"
+      php: "",
+      html: "",
+      css: "",
+      js: "",
+      sql: "",
+      defaults: { php: "", html: "", css: "", js: "", sql: "" }
+    };
+
+    function saveWorkshopState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showBanner("LocalStorage সেভ করতে সমস্যা হয়েছে।", "warn");
+      }
+      refreshHeaderProgress();
+    }
+
+    function showBanner(msg, kind = "info") {
+      const el = document.getElementById("statusBanner");
+      const txt = document.getElementById("statusBannerText");
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.className = "mx-4 sm:mx-6 mt-4 px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium flex items-center justify-between gap-3 " + (
+        kind === "success"
+          ? "bg-emerald-950/80 border-emerald-500/40 text-emerald-200"
+          : kind === "warn"
+            ? "bg-amber-950/80 border-amber-500/40 text-amber-200"
+            : "bg-violet-950/80 border-violet-500/40 text-violet-200"
+      );
+      el.classList.remove("hidden");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getTopicObj(id) {
+      return ALL_PHP_TOPICS.find((t) => t.id === id) || ALL_PHP_TOPICS[0];
+    }
+
+    function getTopicStatus(id) {
+      return state.topicStatus[id] || "Not Started";
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. TOPIC SLIDE CONTENT BUILDER (Covers Every Topic in Bengali + EN)
+    // -------------------------------------------------------------------------
+    function buildPhpTopicContent(topic) {
+      const p = topic.partId;
+      const name = topic.title;
+
+      if (topic.id === "php-p1-t1") {
+        return {
+          objective: "PHP কী, এটি কেন সার্ভার-সাইডে ব্যবহৃত হয় এবং আমাদের Student Management & LMS প্রজেক্টে এর ভূমিকা কী তা বোঝা।",
+          whatIs: "<strong>PHP (PHP: Hypertext Preprocessor)</strong> হলো একটি জনপ্রিয় ওপেন-সোর্স সার্ভার-সাইড স্ক্রিপ্টিং ভাষা, যা মূলত ডাইনামিক ও ডেটাবেস-নির্ভর ওয়েব অ্যাপ্লিকেশন তৈরিতে ব্যবহৃত হয়।",
+          whyNeeded: "শুধু HTML/CSS/JS দিয়ে ইউজার লগইন, রোল-ভিত্তিক ড্যাশবোর্ড, কোর্স এনরোলমেন্ট বা MySQL ডেটাবেসে নিরাপদে ডেটা সংরক্ষণ করা যায় না। PHP সার্ভারে কোড চালিয়ে ডাইনামিক HTML তৈরি করে ব্রাউজারে পাঠায়।",
+          whereUsedInProject: "আমাদের <strong>Student Management &amp; Learning Management System</strong>-এর লগইন/রেজিস্ট্রেশন, কোর্স লিস্ট, অ্যাসাইনমেন্ট সাবমিশন, কুইজ ও অ্যাডমিন/টিচার/স্টুডেন্ট ড্যাশবোর্ডে PHP ব্যবহৃত হবে।",
+          syntax: `<?php\n// PHP কোড শুরু ও শেষ হয় <?php ... ?> ট্যাগের ভেতর\n$systemName = "Student & Learning Management System";\necho "স্বাগতম: " . $systemName;\n?>`,
+          keywords: "&lt;?php ... ?&gt; (PHP ট্যাগ), echo (আউটপুট প্রিন্ট করার স্টেটমেন্ট), $ (ভেরিয়েবলের শুরু)।",
+          howItWorks: "ব্রাউজার যখন একটি .php পেজ রিকোয়েস্ট করে, Apache ওয়েব সার্ভার PHP ইঞ্জিনকে দিয়ে PHP কোড রান করে এবং শুধুমাত্র আউটপুট HTML ব্রাউজারে পাঠায়। ইউজার সার্ভারের আসল PHP সোর্স কোড দেখতে পান না।",
+          whenAndWhy: "যখনই সার্ভার থেকে ডেটা আনা, ফর্ম যাচাই করা, সেশন তৈরি করা বা MySQL-এ ডেটা সেভ/আপডেট/ডিলিট করার প্রয়োজন হয়।",
+          mistakes: "নতুনরা অনেক সময় .php ফাইল সরাসরি file:/// পথ দিয়ে ডাবল-ক্লিক করে খোলেন (যা PHP রান করে না) অথবা <?php ওপেনিং ট্যাগ ভুলে যান।",
+          phpCode: `<?php\n// STAGE 1 & PART 1 — TOPIC 1: What is PHP?\n$courseTitle = "Complete PHP & LMS Workshop";\n$studentCount = 120;\n\necho "<h2>" . htmlspecialchars($courseTitle) . "</h2>";\necho "<p>মোট নিবন্ধিত শিক্ষার্থী: " . $studentCount . "</p>";\n?>`,
+          htmlCode: `<div class="lms-banner">\n  <p class="badge">LMS Module Preview</p>\n  <p class="note">নিচে Expected PHP Output ও Client HTML/JS প্রিভিউ দেখুন।</p>\n</div>`,
+          cssCode: `body { font-family: Inter, sans-serif; background: #090f1d; color: #f8fafc; padding: 16px; margin: 0; }\n.lms-banner { background: #121d36; border: 1px solid #334155; padding: 14px; border-radius: 12px; }\n.badge { display: inline-block; background: #7c3aed; color: #fff; font-size: 12px; padding: 3px 10px; border-radius: 999px; margin: 0 0 8px; }`,
+          jsCode: `console.log("Client-side helper loaded. Server PHP runs on Apache / php -S.");`,
+          sqlCode: `-- Stage 7 Database Preview (users table)\nCREATE TABLE IF NOT EXISTS users (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  full_name VARCHAR(120) NOT NULL,\n  role ENUM('admin','teacher','student') DEFAULT 'student'\n);`,
+          expectedOutput: `<h2>Complete PHP &amp; LMS Workshop</h2>\n<p>মোট নিবন্ধিত শিক্ষার্থী: 120</p>`,
+          lineByLine: [
+            "১. &lt;?php — PHP ইন্টারপ্রেটারকে জানায় যে এখান থেকে PHP কোড শুরু হয়েছে।",
+            "২. $courseTitle ও $studentCount — দুটি ভেরিয়েবলে কোর্সের নাম ও শিক্ষার্থীর সংখ্যা রাখা হয়েছে।",
+            "৩. echo ... htmlspecialchars(...) — নিরাপদভাবে HTML আউটপুট তৈরি করে ব্রাউজারে পাঠায়।",
+            "৪. প্রজেক্ট সংযোগ — ভবিষ্যতে এই ভেরিয়েবলগুলো MySQL থেকে আসা আসল কোর্স ও শিক্ষার্থী ডেটা দিয়ে প্রতিস্থাপিত হবে।"
+          ],
+          projectFile: "index.php (Root of student-management-system/)",
+          projectPlacement: "পেজের হিরো বা ওভারভিউ সেকশনের ডাইনামিক হেডার ও পরিসংখ্যান অংশে।",
+          projectConnect: "config/db.php থেকে আসা ডেটা এবং includes/header.php লেআউটের সাথে যুক্ত হবে।",
+          projectTest: "XAMPP চালু করে http://localhost/student-management-system/index.php ব্রাউজারে খুলুন।",
+          hints: [
+            "Hint 1 (Beginner): একটি $myName ভেরিয়েবল তৈরি করে echo দিয়ে নিজের নাম প্রিন্ট করুন।",
+            "Hint 2 (Intermediate): একটি কোর্সের নাম ও ফি ভেরিয়েবলে রেখে একটি <h3> ট্যাগে দেখান।",
+            "Hint 3 (Challenge): একটি সাধারণ শর্ত ($isOpen = true) দিয়ে কোর্স ওপেন কি না তা প্রিন্ট করুন।"
+          ],
+          quiz: [
+            { type: "MCQ", q: "PHP মূলত কোথায় রান হয়?", opts: ["সার্ভারে (Server-side)", "শুধু CSS ফাইলে", "MySQL টেবিলে"], ans: 0 },
+            { type: "Predict Output", q: `<?php $x = "LMS"; echo $x; ?> এর আউটপুট কী হবে?`, opts: ["LMS", "$x", "Error"], ans: 0 },
+            { type: "Find the Error", q: `<?php echo "Hello" ?> — এখানে সাধারণত কোন চিহ্নটি শেষে দেওয়া ভালো অভ্যাস?`, opts: ["Semicolon (;)", "Comma (,)", "Colon (:)"], ans: 0 }
+          ]
+        };
+      }
+
+      // Structured lesson generator for all 291 topics across Parts 1 to 15
+      const targetFilesByPart = {
+        1: "index.php",
+        2: "config/constants.php & index.php",
+        3: "courses/index.php",
+        4: "student/dashboard.php",
+        5: "courses/list.php",
+        6: "includes/functions.php",
+        7: "admin/courses.php",
+        8: "includes/format_helpers.php",
+        9: "contact.php & register.php",
+        10: "database/schema.sql & config/db.php",
+        11: "admin/students.php",
+        12: "login.php, logout.php & auth/guard.php",
+        13: "src/Controllers/CourseController.php",
+        14: "api/courses.php & middleware/AuthMiddleware.php",
+        15: "laravel-app/routes/web.php & app/Http/Controllers/CourseController.php"
+      };
+
+      const phpSnippet = `<?php\n// Part ${p} — Topic: ${name}\n// Student & Learning Management System Example\n\n$topicTitle = "${name.replace(/"/g, '\\"')}";\n$partNumber = ${p};\n\necho "Part " . $partNumber . " | Topic: " . htmlspecialchars($topicTitle) . "\\n";\n\n// Practical demonstration for: ${name}\n$sampleItems = ["Course A", "Course B", "Lesson 1"];\nforeach ($sampleItems as $item) {\n    echo "- " . $item . "\\n";\n}\n?>`;
+
+      const expectedOut = `Part ${p} | Topic: ${name}\n- Course A\n- Course B\n- Lesson 1`;
+
+      return {
+        objective: `"${name}" (Part ${p}: ${topic.partTitle}) বিষয়টি বুঝে LMS প্রজেক্টে বা স্বাধীন অনুশীলনে সঠিকভাবে প্রয়োগ করা।`,
+        whatIs: `<strong>${name}</strong> হলো <strong>Part ${p} (${topic.partTitle})</strong>-এর একটি গুরুত্বপূর্ণ ধারণা, যা PHP ডেভেলপমেন্টে নিয়মিত ব্যবহৃত হয়।`,
+        whyNeeded: `কোডকে সুগঠিত, নিরাপদ, ডাইনামিক ও স্কেলেবল রাখতে <strong>${name}</strong> সম্পর্কে পরিষ্কার ধারণা থাকা প্রয়োজন।`,
+        whereUsedInProject: `Student Management &amp; Learning Management System-এর <strong>${targetFilesByPart[p]}</strong> মডিউলে অথবা ডেডিকেটেড মিনি-এক্সারসাইজে <strong>${name}</strong> ব্যবহৃত হয়।`,
+        syntax: `<?php\n// ${name} — Syntax Structure\n// প্রয়োজনীয় প্যারামিটার, শর্ত বা মেথড কল এখানে ব্যবহৃত হয়\n?>`,
+        keywords: `${name} সম্পর্কিত PHP কীওয়ার্ড, ফাংশন, মেথড বা অপারেটরগুলো সঠিক ডেটা টাইপসহ ব্যবহার করুন।`,
+        howItWorks: `PHP সার্ভার স্ক্রিপ্টটি এক্সিকিউট করার সময় ${name} এর লজিক মূল্যায়ন করে এবং প্রয়োজন অনুযায়ী ভ্যালু রিটার্ন, ডেটাবেস অপারেশন বা আউটপুট তৈরি করে।`,
+        whenAndWhy: `যখন আপনার সিস্টেমে ${name}-এর নির্দিষ্ট কাজ (যেমন ডেটা প্রসেসিং, ভ্যালিডেশন, কুইজ/অ্যাসাইনমেন্ট বা আর্কিটেকচার) প্রয়োজন হয়, তখনই এটি ব্যবহার করুন।`,
+        mistakes: `ভুল ভেরিয়েবল নাম, undefined index/key চেক না করা, অথবা input/output স্যানিটাইজেশন বাদ দেওয়া সাধারণ ভুল।`,
+        phpCode: phpSnippet,
+        htmlCode: `<div class="p-3 rounded bg-slate-900 text-slate-100">\n  <strong>${escapeHtml(name)}</strong> — Client UI Demo\n</div>`,
+        cssCode: `body { font-family: Inter, sans-serif; background: #090f1d; color: #e2e8f0; padding: 14px; }`,
+        jsCode: `console.log("Loaded topic helper for: ${name.replace(/"/g, '\\"')}");`,
+        sqlCode: `-- Related LMS table check\nSELECT id, title FROM courses LIMIT 5;`,
+        expectedOutput: expectedOut,
+        lineByLine: [
+          `১. $topicTitle ও $partNumber — বর্তমান টপিক ও Part তথ্য সংরক্ষণ করা হয়েছে।`,
+          `২. echo ও htmlspecialchars() — আউটপুট প্রিন্ট ও HTML ক্যারেক্টার নিরাপদ রাখা হয়েছে।`,
+          `৩. foreach ($sampleItems as $item) — ডেটা সংগ্রহের ওপর লুপ চালিয়ে প্রতিটি উপাদান দেখানো হয়েছে।`,
+          `৪. প্রজেক্ট সংযোগ — ${targetFilesByPart[p]} ফাইলের লজিক তৈরিতে এই একই প্যাটার্ন কাজে লাগবে।`
+        ],
+        projectFile: targetFilesByPart[p],
+        projectPlacement: "সংশ্লিষ্ট কন্ট্রোলার, সার্ভিস বা পেজ লজিক ব্লকে।",
+        projectConnect: "Database layer, Session/Auth এবং UI টেমপ্লেটের সাথে সংযুক্ত থাকে।",
+        projectTest: "XAMPP / php -S লোকাল সার্ভারে ফাইলটি রান করে আউটপুট ও এরর লগ যাচাই করুন।",
+        hints: [
+          `Hint 1 (Beginner): ${name} ব্যবহার করে একটি ছোট ভেরিয়েবল বা স্টেটমেন্ট লিখে আউটপুট দেখুন।`,
+          `Hint 2 (Intermediate): একটি অ্যারে বা শর্তের সাথে ${name} যুক্ত করে ভিন্ন আউটপুট যাচাই করুন।`,
+          `Hint 3 (Challenge): LMS প্রজেক্টের (কোর্স, শিক্ষার্থী, কুইজ বা অ্যাসাইনমেন্ট) একটি ছোট সমস্যার সাথে এটি প্রয়োগ করুন।`
+        ],
+        quiz: [
+          {
+            type: "MCQ",
+            q: `"${name}" কোন Part-এর অন্তর্ভুক্ত?`,
+            opts: [`Part ${p}: ${topic.partTitle}`, "শুধুমাত্র HTML", "শুধুমাত্র CSS"],
+            ans: 0
+          },
+          {
+            type: "Explain Concept",
+            q: `PHP কোড ব্রাউজারে সরাসরি চালানোর জন্য কী প্রয়োজন?`,
+            opts: ["PHP-সক্ষম সার্ভার (XAMPP / Apache / php -S)", "শুধু একটি .txt ফাইল", "কোনো সার্ভার ছাড়াই ডাবল ক্লিক"],
+            ans: 0
+          },
+          {
+            type: "Find the Error",
+            q: `কোনটি একটি বৈধ PHP ভেরিয়েবল নাম?`,
+            opts: ["$student_name", "$1stStudent", "$student-name"],
+            ans: 0
+          }
+        ]
+      };
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. SIDEBAR RENDERER (15 Parts, 14 Stages, 16 Final Tests)
+    // -------------------------------------------------------------------------
+    function renderSidebar() {
+      const container = document.getElementById("sidebarScrollArea");
+      const counter = document.getElementById("sidebarCounterLabel");
+      const q = sidebarFilter.trim().toLowerCase();
+
+      ["parts", "stages", "exams"].forEach((t) => {
+        const btn = document.getElementById(
+          t === "parts" ? "sbTabParts" : t === "stages" ? "sbTabStages" : "sbTabExams"
+        );
+        if (!btn) return;
+        btn.className = sidebarTab === t
+          ? "py-1.5 px-2 rounded-lg font-bold bg-violet-600 text-white transition"
+          : "py-1.5 px-2 rounded-lg font-bold bg-slatebg-850 text-slate-400 hover:text-slate-200 border border-slate-800 transition";
+      });
+
+      if (sidebarTab === "parts") {
+        const doneOrMastered = ALL_PHP_TOPICS.filter((t) => {
+          const st = getTopicStatus(t.id);
+          return st === "Completed" || st === "Mastered";
+        }).length;
+        counter.textContent = `${ALL_PHP_TOPICS.length} Topics • ${doneOrMastered} Done`;
+
+        let html = "";
+        PHP_SYLLABUS_PARTS.forEach((part) => {
+          const partTopics = ALL_PHP_TOPICS.filter((t) => t.partId === part.id);
+          const filtered = q
+            ? partTopics.filter(
+                (t) =>
+                  t.title.toLowerCase().includes(q) ||
+                  part.title.toLowerCase().includes(q) ||
+                  part.bnTitle.toLowerCase().includes(q) ||
+                  `part ${part.id}`.includes(q)
+              )
+            : partTopics;
+
+          if (q && filtered.length === 0) return;
+
+          const isOpen = q ? true : openParts.has(part.id);
+          const doneInPart = partTopics.filter((t) => {
+            const st = getTopicStatus(t.id);
+            return st === "Completed" || st === "Mastered";
+          }).length;
+
+          html += `
+            <div class="rounded-xl border border-slate-800 bg-slatebg-850/80 overflow-hidden">
+              <button type="button" data-toggle-part="${part.id}"
+                class="w-full px-3 py-2 text-left flex items-center justify-between gap-2 hover:bg-slatebg-800 transition">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30">
+                      P${part.id}
+                    </span>
+                    <span class="text-xs font-bold text-slate-100 truncate">${escapeHtml(part.title)}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(part.bnTitle)} (${doneInPart}/${partTopics.length})</p>
+                </div>
+                <span class="text-slate-400 text-xs">${isOpen ? "▾" : "▸"}</span>
+              </button>
+              <div class="${isOpen ? "block" : "hidden"} border-t border-slate-800/70 divide-y divide-slate-800/40 bg-slatebg-950/50">
+          `;
+
+          filtered.forEach((tp) => {
+            const isCurrent = state.activeView === "slide" && state.activeTopicId === tp.id;
+            const st = getTopicStatus(tp.id);
+            const badgeColor =
+              st === "Mastered" ? "text-emerald-400" :
+              st === "Completed" ? "text-cyan-400" :
+              st === "Practicing" ? "text-amber-300" :
+              st === "Learning" ? "text-violet-300" : "text-slate-600";
+
+            html += `
+              <button type="button" data-select-topic="${tp.id}"
+                class="w-full px-3 py-2 text-left text-xs flex items-center justify-between gap-2 transition ${
+                  isCurrent
+                    ? "bg-violet-600/25 text-white font-semibold border-l-2 border-violet-400"
+                    : "text-slate-300 hover:bg-slatebg-800/70 hover:text-white"
+                }">
+                <span class="truncate">${tp.topicNumber}. ${escapeHtml(tp.title)}</span>
+                <span class="text-[10px] font-mono shrink-0 ${badgeColor}">${st === "Not Started" ? "○" : st[0]}</span>
+              </button>
+            `;
+          });
+
+          html += `</div></div>`;
+        });
+
+        container.innerHTML = html || `<p class="text-xs text-slate-400 p-4 text-center">কোনো টপিক মেলেনি।</p>`;
+      } else if (sidebarTab === "stages") {
+        counter.textContent = `Stages: ${state.completedStages.length}/${PROJECT_STAGES.length}`;
+        container.innerHTML = PROJECT_STAGES.map((st) => {
+          const done = state.completedStages.includes(st.stage);
+          return `
+            <button type="button" data-go-roadmap="${st.stage}"
+              class="w-full p-3 rounded-xl border border-slate-800 bg-slatebg-850/80 hover:bg-slatebg-800 text-left transition">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-emerald-300">Stage ${st.stage}: ${escapeHtml(st.title)}</span>
+                <span class="text-xs ${done ? "text-emerald-400" : "text-slate-500"}">${done ? "✓" : "○"}</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(st.bn)}</p>
+            </button>
+          `;
+        }).join("");
+      } else {
+        const doneExams = Object.keys(state.examResults).length;
+        counter.textContent = `Tests: ${doneExams}/${FINAL_PHP_TESTS.length}`;
+        container.innerHTML = FINAL_PHP_TESTS.map((title, idx) => {
+          const res = state.examResults[idx];
+          return `
+            <button type="button" data-go-dashboard-exams="${idx}"
+              class="w-full p-3 rounded-xl border border-slate-800 bg-slatebg-850/80 hover:bg-slatebg-800 text-left transition flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-200 truncate">${escapeHtml(title)}</span>
+              <span class="text-[10px] font-mono ${res ? "text-emerald-400" : "text-slate-500"}">${res ? "Done" : "Pending"}</span>
+            </button>
+          `;
+        }).join("");
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. COURSE OVERVIEW & LEARNING DASHBOARD VIEW
+    // -------------------------------------------------------------------------
+    function renderDashboardView() {
+      const mount = document.getElementById("mainViewContainer");
+      const totalTopics = ALL_PHP_TOPICS.length;
+      const practicedOrMore = ALL_PHP_TOPICS.filter((t) => {
+        const s = getTopicStatus(t.id);
+        return s === "Practicing" || s === "Completed" || s === "Mastered";
+      }).length;
+      const completedCount = ALL_PHP_TOPICS.filter((t) => {
+        const s = getTopicStatus(t.id);
+        return s === "Completed" || s === "Mastered";
+      }).length;
+      const completedParts = PHP_SYLLABUS_PARTS.filter((part) => {
+        const pts = ALL_PHP_TOPICS.filter((t) => t.partId === part.id);
+        return pts.every((t) => {
+          const s = getTopicStatus(t.id);
+          return s === "Completed" || s === "Mastered";
+        });
+      }).length;
+
+      const curTopic = getTopicObj(state.activeTopicId);
+      const curStage = PROJECT_STAGES.find((s) => !state.completedStages.includes(s.stage)) || PROJECT_STAGES[PROJECT_STAGES.length - 1];
+      const overallPct = Math.round((completedCount / totalTopics) * 100);
+      const mainProjectPct = Math.round((state.completedStages.length / PROJECT_STAGES.length) * 100);
+
+      mount.innerHTML = `
+        <!-- Hero Header -->
+        <section class="rounded-2xl bg-gradient-to-br from-slatebg-850 via-slatebg-900 to-violet-950/60 border border-slate-800 p-5 sm:p-7 shadow-xl">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div class="space-y-2.5 max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/15 border border-violet-400/30 text-violet-300 text-xs font-semibold">
+                <span>🐘</span>
+                <span>Project-Based PHP Workshop • Student Management &amp; LMS</span>
+              </div>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                Complete PHP Basic to Advanced Project-Based Interactive Coding Workshop
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                শূন্য থেকে প্রফেশনাল লেভেল পর্যন্ত PHP শিখুন একটি পূর্ণাঙ্গ <strong>Student Management &amp; Learning Management System (LMS)</strong> তৈরির মাধ্যমে — HTML5, CSS3, Bootstrap 5.3.x, JavaScript (ES6+), Core PHP, MySQL (PDO/MySQLi), OOP, REST API, Composer এবং Laravel।
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 shrink-0">
+              <button id="startStage1Topic1Btn" type="button"
+                class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition">
+                ▶ STAGE 1 • PART 1 — TOPIC 1: What is PHP?
+              </button>
+              <button type="button" data-view-switch="tracker"
+                class="px-4 py-2.5 rounded-xl bg-slatebg-800 hover:bg-slatebg-700 border border-slate-700 text-cyan-300 font-semibold text-xs sm:text-sm transition">
+                📋 Topic Coverage Tracker
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-800/80 space-y-2">
+            <div class="flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-semibold text-slate-200">Overall Syllabus Completion (${totalTopics} Topics across 15 Parts)</span>
+              <span class="font-mono font-bold text-emerald-400">${completedCount}/${totalTopics} (${overallPct}%)</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slatebg-950 border border-slate-800 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-violet-500 via-cyan-400 to-emerald-400 transition-all duration-300" style="width:${overallPct}%"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dashboard Metrics -->
+        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="p-3.5 rounded-2xl bg-slatebg-900 border border-slate-800">
+            <p class="text-[11px] text-slate-400">Total Parts</p>
+            <p class="text-xl font-display font-extrabold text-white mt-0.5">${PHP_SYLLABUS_PARTS.length}</p>
+            <p class="text-[11px] text-violet-300 mt-0.5">Done: ${completedParts}</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slatebg-900 border border-slate-800">
+            <p class="text-[11px] text-slate-400">Total Topics</p>
+            <p class="text-xl font-display font-extrabold text-cyan-300 mt-0.5">${totalTopics}</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Pending: ${totalTopics - completedCount}</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slatebg-900 border border-slate-800">
+            <p class="text-[11px] text-slate-400">Practiced Topics</p>
+            <p class="text-xl font-display font-extrabold text-amber-300 mt-0.5">${practicedOrMore}</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Completed: ${completedCount}</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slatebg-900 border border-slate-800">
+            <p class="text-[11px] text-slate-400">Current Stage</p>
+            <p class="text-xs font-bold text-emerald-300 mt-1 truncate">Stage ${curStage.stage}: ${escapeHtml(curStage.title)}</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">LMS: ${mainProjectPct}%</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slatebg-900 border border-slate-800">
+            <p class="text-[11px] text-slate-400">Current Topic</p>
+            <p class="text-xs font-bold text-white mt-1 truncate">P${curTopic.partId} • ${escapeHtml(curTopic.title)}</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Status: ${escapeHtml(getTopicStatus(curTopic.id))}</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slatebg-900 border border-slate-800">
+            <p class="text-[11px] text-slate-400">Assessments</p>
+            <p class="text-xl font-display font-extrabold text-purple-300 mt-0.5">${Object.keys(state.examResults).length}/${FINAL_PHP_TESTS.length}</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Assign: ${state.completedAssignments.length}</p>
+          </div>
+        </section>
+
+        <!-- LMS System Modules & Software/Folder Structure -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="p-5 rounded-2xl bg-slatebg-900 border border-slate-800 space-y-3">
+            <h3 class="text-base sm:text-lg font-bold text-white">🎓 Main Project: Student Management &amp; LMS Modules</h3>
+            <div class="space-y-2 text-xs text-slate-300 leading-relaxed">
+              <p><strong class="text-violet-300">A. Public Website (১১টি পেজ):</strong> Home, About, Courses, Course Details, Teachers, Contact, Blog, Blog Details, FAQ, Login, Registration।</p>
+              <p><strong class="text-cyan-300">B. Student Dashboard (১৪টি ফিচার):</strong> Profile, Profile Update, My Courses, Course Enrollment, Lesson List/Details, Assignment List/Submission, Quiz, Results, Progress, Notifications, Change Password, Logout।</p>
+              <p><strong class="text-amber-300">C. Admin Dashboard (১৪টি মডিউল):</strong> Overview, Student/Teacher/Course/Category/Lesson/Assignment/Quiz/Enrollment/Blog/Contact/Role Management, Settings ও Reports।</p>
+              <p><strong class="text-emerald-300">D. Teacher Dashboard (৯টি ফিচার):</strong> Profile, My Courses, Student List, Lesson Management, Assignment Creation, Submission Review, Quiz Management, Student Performance ও Notifications।</p>
+              <p><strong class="text-pink-300">E. System Features:</strong> Role-Based Auth, CRUD, Search, Filter, Pagination, File/Image Upload, Validation, DB Relationships, Session, API, Error Handling ও Security।</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slatebg-900 border border-slate-800 space-y-3">
+            <h3 class="text-base sm:text-lg font-bold text-white">💻 Required Software, Tools &amp; Folder Structure</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              <strong>টুলস ও সার্ভার:</strong> XAMPP (Apache, MySQL, phpMyAdmin), Visual Studio Code, PHP 8.x, <code>localhost</code> এবং Composer (পরবর্তী ধাপে Laravel-এর জন্য)।
+            </p>
+            <pre class="p-3 rounded-xl bg-slatebg-950 border border-slate-800 text-[11px] text-cyan-200 overflow-x-auto leading-relaxed"><code>student-management-system/
+├── assets/ (css/, js/, images/)
+├── config/ (db.php, constants.php)
+├── includes/ (header.php, navbar.php, footer.php, functions.php)
+├── admin/ | student/ | teacher/ | courses/ | lessons/
+├── assignments/ | quizzes/ | uploads/ | api/ | database/
+└── index.php, about.php, contact.php, login.php, register.php, logout.php</code></pre>
+          </div>
+        </section>
+
+        <!-- How Topic Coverage Tracker & Interactive Slide System Work -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="p-5 rounded-2xl bg-slatebg-900 border border-slate-800 space-y-2.5">
+            <h3 class="text-base font-bold text-white">📌 Topic Coverage Tracking System (৫টি ধাপ)</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              শুধু পড়ে নিলেই কোনো টপিক সম্পূর্ণ ধরা হয় না। প্রতিটি টপিকের জন্য ৫টি স্ট্যাটাস রয়েছে:
+              <span class="text-slate-400 font-semibold">Not Started</span> →
+              <span class="text-violet-300 font-semibold">Learning</span> →
+              <span class="text-amber-300 font-semibold">Practicing</span> →
+              <span class="text-cyan-300 font-semibold">Completed</span> →
+              <span class="text-emerald-400 font-semibold">Mastered</span>।
+              প্রজেক্টে সরাসরি ব্যবহৃত না হলে আলাদা মিনি-এক্সারসাইজ সম্পন্ন করতে হবে।
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slatebg-900 border border-slate-800 space-y-2.5">
+            <h3 class="text-base font-bold text-white">🖥️ Interactive Slide System কীভাবে কাজ করে?</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              প্রতিটি টপিকে ১০টি সেকশন (A থেকে J) রয়েছে: Introduction, Bengali Explanation, Code Example, Line-by-Line Explanation, Live Output/Honest Server Note, Multi-Tab Editor (PHP/HTML/CSS/JS/SQL), 3-Level Hands-on Practice with Hints, Knowledge Check Quiz, Project Integration ও Completion Checklist।
+            </p>
+          </div>
+        </section>
+
+        <!-- All 15 Parts Grid -->
+        <section class="space-y-3">
+          <h3 class="text-lg sm:text-xl font-bold text-white">📚 সম্পূর্ণ ১৫টি Part (${totalTopics}টি টপিক)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${PHP_SYLLABUS_PARTS.map((part) => {
+              const pTopics = ALL_PHP_TOPICS.filter((t) => t.partId === part.id);
+              const done = pTopics.filter((t) => {
+                const s = getTopicStatus(t.id);
+                return s === "Completed" || s === "Mastered";
+              }).length;
+              const pct = Math.round((done / pTopics.length) * 100);
+              const assignDone = state.completedAssignments.includes(part.id);
+
+              return `
+                <div class="p-4 rounded-2xl bg-slatebg-900 border border-slate-800 flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30">
+                        PART ${part.id} • ${part.topics.length} Topics
+                      </span>
+                      <button type="button" data-toggle-php-assign="${part.id}"
+                        class="text-[11px] px-2 py-0.5 rounded border ${
+                          assignDone
+                            ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-300"
+                            : "bg-slatebg-850 border-slate-700 text-slate-400 hover:text-white"
+                        }">
+                        ${assignDone ? "✓ Assign" : "Assign"}
+                      </button>
+                    </div>
+                    <h4 class="font-display font-bold text-sm text-white">${escapeHtml(part.title)}</h4>
+                    <p class="text-xs text-cyan-300/90">${escapeHtml(part.bnTitle)}</p>
+                    <p class="text-[11px] text-slate-400 mt-1">${escapeHtml(part.focus)}</p>
+                  </div>
+                  <div class="space-y-2 pt-2 border-t border-slate-800/80">
+                    <div class="flex justify-between text-[11px] text-slate-400">
+                      <span>Completed: ${done}/${partTopics.length}</span>
+                      <span>${pct}%</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-slatebg-950 overflow-hidden">
+                      <div class="h-full bg-violet-500" style="width:${pct}%"></div>
+                    </div>
+                    <button type="button" data-select-topic="${pTopics[0].id}"
+                      class="w-full py-1.5 rounded-lg bg-slatebg-850 hover:bg-violet-600 text-xs font-semibold text-slate-200 hover:text-white border border-slate-800 transition">
+                      Topic 1 শুরু করুন →
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </section>
+
+        <!-- 16-Part Final Assessment Overview -->
+        <section id="finalTestsSection" class="p-5 sm:p-6 rounded-2xl bg-slatebg-900 border border-slate-800 space-y-3">
+          <h3 class="text-lg font-bold text-white">📝 Final Assessment Suite (১৬টি টেস্ট)</h3>
+          <p class="text-xs sm:text-sm text-slate-400">প্রতিটি টেস্টে ক্লিক করে অনুশীলন সম্পন্ন হিসেবে মার্ক করুন এবং দুর্বল অংশে পুনরায় প্র্যাকটিস করুন।</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            ${FINAL_PHP_TESTS.map((tTitle, idx) => {
+              const done = Boolean(state.examResults[idx]);
+              return `
+                <button type="button" data-toggle-exam="${idx}"
+                  class="p-3 rounded-xl border text-left text-xs transition flex items-center justify-between gap-2 ${
+                    done
+                      ? "bg-emerald-950/40 border-emerald-500/40 text-emerald-200"
+                      : "bg-slatebg-950 border-slate-800 text-slate-300 hover:border-slate-600"
+                  }">
+                  <span class="font-semibold">${escapeHtml(tTitle)}</span>
+                  <span class="font-mono text-[11px]">${done ? "✓" : "○"}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </section>
+
+        <!-- Copyright & Credits Section -->
+        <section class="p-5 rounded-2xl bg-slatebg-900/90 border border-slate-800 space-y-1.5 text-xs sm:text-sm text-slate-300">
+          <h3 class="text-base font-bold text-white">©️ Copyright &amp; Credits</h3>
+          <p class="font-semibold text-white">© 2026 Shoaib Mahamud. All Rights Reserved.</p>
+          <p>Designed, Developed &amp; Created by Shoaib Mahamud.</p>
+          <p class="text-xs text-slate-400">
+            PHP, MySQL, Bootstrap, Laravel এবং অন্যান্য থার্ড-পার্টি রিসোর্স স্ব-স্ব মালিকানাধীন। কোনো ডাটাবেস পাসওয়ার্ড বা সিক্রেট কী পাবলিক কোডে সংরক্ষণ করা হয়নি।
+          </p>
+        </section>
+      `;
+
+      document.getElementById("startStage1Topic1Btn")?.addEventListener("click", () => {
+        state.activeTopicId = "php-p1-t1";
+        state.activeView = "slide";
+        openParts.add(1);
+        saveWorkshopState();
+        renderCurrentWorkshopView();
+      });
+
+      document.querySelectorAll("[data-toggle-php-assign]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pid = Number(btn.dataset.togglePhpAssign);
+          if (state.completedAssignments.includes(pid)) {
+            state.completedAssignments = state.completedAssignments.filter((x) => x !== pid);
+          } else {
+            state.completedAssignments.push(pid);
+          }
+          saveWorkshopState();
+          renderDashboardView();
+          showBanner(`Part ${pid} অ্যাসাইনমেন্ট স্ট্যাটাস আপডেট হয়েছে।`, "success");
+        });
+      });
+
+      document.querySelectorAll("[data-toggle-exam]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.toggleExam);
+          if (state.examResults[idx]) {
+            delete state.examResults[idx];
+          } else {
+            state.examResults[idx] = { passed: true };
+          }
+          saveWorkshopState();
+          renderSidebar();
+          renderDashboardView();
+        });
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. TOPIC COVERAGE TRACKER VIEW (All 291 Topics)
+    // -------------------------------------------------------------------------
+    function renderTrackerView() {
+      const mount = document.getElementById("mainViewContainer");
+      mount.innerHTML = `
+        <section class="p-5 sm:p-6 rounded-2xl bg-slatebg-900 border border-slate-800 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-xl font-bold text-white">📋 Mandatory Topic Coverage Tracker (${ALL_PHP_TOPICS.length} Topics)</h2>
+              <p class="text-xs sm:text-sm text-slate-400">প্রতিটি টপিকের স্ট্যাটাস আপডেট করুন — শুধু ব্যাখ্যা পড়েই Completed চিহ্নিত করবেন না; কোড ও প্র্যাকটিস সম্পন্ন করে তবেই মার্ক করুন।</p>
+            </div>
+            <button type="button" data-view-switch="dashboard"
+              class="px-3.5 py-2 rounded-xl bg-slatebg-800 hover:bg-slatebg-700 border border-slate-700 text-xs font-bold text-slate-200">
+              ← ড্যাশবোর্ডে ফিরুন
+            </button>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-800">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-slatebg-950 text-slate-300 border-b border-slate-800">
+                <tr>
+                  <th class="p-3">Part</th>
+                  <th class="p-3">Topic Name</th>
+                  <th class="p-3">Current Status</th>
+                  <th class="p-3">Update Status</th>
+                  <th class="p-3">Slide</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70 bg-slatebg-900/60">
+                ${ALL_PHP_TOPICS.slice(0, 120).map((tp) => {
+                  const st = getTopicStatus(tp.id);
+                  return `
+                    <tr class="hover:bg-slatebg-850/60">
+                      <td class="p-2.5 font-mono text-violet-300 whitespace-nowrap">P${tp.partId} #${tp.topicNumber}</td>
+                      <td class="p-2.5 font-semibold text-white">${escapeHtml(tp.title)}</td>
+                      <td class="p-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-slatebg-950 border border-slate-700 text-cyan-300">${escapeHtml(st)}</span></td>
+                      <td class="p-2.5">
+                        <select data-tracker-select="${tp.id}" class="bg-slatebg-950 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-100">
+                          ${STATUS_LEVELS.map((lvl) => `<option value="${lvl}" ${st === lvl ? "selected" : ""}>${lvl}</option>`).join("")}
+                        </select>
+                      </td>
+                      <td class="p-2.5 whitespace-nowrap">
+                        <button type="button" data-select-topic="${tp.id}" class="text-amber-300 hover:underline font-semibold">খুলুন →</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+          <p class="text-[11px] text-slate-400">দ্রষ্টব্য: বাম পাশের সাইডবার অথবা যেকোনো Part থেকে সব ২৯১টি টপিক সরাসরি খোলা যায়।</p>
+        </section>
+      `;
+
+      document.querySelectorAll("[data-tracker-select]").forEach((sel) => {
+        sel.addEventListener("change", () => {
+          const tid = sel.dataset.trackerSelect;
+          state.topicStatus[tid] = sel.value;
+          saveWorkshopState();
+          renderSidebar();
+          renderTrackerView();
+          showBanner(`টপিক স্ট্যাটাস "${sel.value}" হিসেবে সেভ হয়েছে।`, "success");
+        });
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. 14-STAGE LMS ROADMAP VIEW
+    // -------------------------------------------------------------------------
+    function renderRoadmapView() {
+      const mount = document.getElementById("mainViewContainer");
+      mount.innerHTML = `
+        <section class="p-5 sm:p-6 rounded-2xl bg-slatebg-900 border border-slate-800 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-xl font-bold text-white">🏗️ 14-Stage Student Management &amp; LMS Roadmap</h2>
+              <p class="text-xs sm:text-sm text-slate-400">পরিকল্পনা থেকে শুরু করে Core PHP, MySQL, OOP, REST API, Laravel এবং লাইভ ডিপ্লয়মেন্ট পর্যন্ত ১৪টি ধাপ।</p>
+            </div>
+            <button type="button" data-view-switch="dashboard"
+              class="px-3.5 py-2 rounded-xl bg-slatebg-800 hover:bg-slatebg-700 border border-slate-700 text-xs font-bold text-slate-200">
+              ← ড্যাশবোর্ডে ফিরুন
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            ${PROJECT_STAGES.map((st) => {
+              const done = state.completedStages.includes(st.stage);
+              return `
+                <div class="p-4 rounded-xl bg-slatebg-950 border border-slate-800 flex items-start justify-between gap-3">
+                  <div class="space-y-1">
+                    <span class="text-xs font-mono font-bold text-emerald-400">STAGE ${st.stage}</span>
+                    <h3 class="text-sm font-bold text-white">${escapeHtml(st.title)}</h3>
+                    <p class="text-xs text-slate-400">${escapeHtml(st.bn)}</p>
+                  </div>
+                  <button type="button" data-toggle-stage="${st.stage}"
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold border shrink-0 transition ${
+                      done
+                        ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-300"
+                        : "bg-slatebg-900 border-slate-700 text-slate-300 hover:border-emerald-400"
+                    }">
+                    ${done ? "✓ Done" : "Mark Done"}
+                  </button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+
+      document.querySelectorAll("[data-toggle-stage]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sNum = Number(btn.dataset.toggleStage);
+          if (state.completedStages.includes(sNum)) {
+            state.completedStages = state.completedStages.filter((x) => x !== sNum);
+          } else {
+            state.completedStages.push(sNum);
+          }
+          saveWorkshopState();
+          renderSidebar();
+          renderRoadmapView();
+          showBanner(`Stage ${sNum} স্ট্যাটাস আপডেট হয়েছে।`, "success");
+        });
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. INDIVIDUAL TOPIC SLIDE VIEW (Sections A through J + Code Reviewer)
+    // -------------------------------------------------------------------------
+    function renderTopicSlideView() {
+      const mount = document.getElementById("mainViewContainer");
+      const topic = getTopicObj(state.activeTopicId);
+      const data = buildPhpTopicContent(topic);
+
+      const prevT = topic.globalIndex > 0 ? ALL_PHP_TOPICS[topic.globalIndex - 1] : null;
+      const nextT = topic.globalIndex < ALL_PHP_TOPICS.length - 1 ? ALL_PHP_TOPICS[topic.globalIndex + 1] : null;
+      const currentStatus = getTopicStatus(topic.id);
+
+      const pSub = state.practiceSubmissions[topic.id] || { code: "", hints: 0 };
+
+      editorBuffers = {
+        activeTab: "php",
+        php: data.phpCode,
+        html: data.htmlCode,
+        css: data.cssCode,
+        js: data.jsCode,
+        sql: data.sqlCode,
+        defaults: {
+          php: data.phpCode,
+          html: data.htmlCode,
+          css: data.cssCode,
+          js: data.jsCode,
+          sql: data.sqlCode
+        }
+      };
+
+      mount.innerHTML = `
+        <!-- Slide Top Header & Navigation -->
+        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-slatebg-900 border border-slate-800">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30 font-mono font-bold">
+                PART ${topic.partId}
+              </span>
+              <span class="text-slate-400 truncate">${escapeHtml(topic.partTitle)} (${escapeHtml(topic.partBnTitle)})</span>
+              <span class="text-slate-600">•</span>
+              <span class="font-mono text-amber-300">Topic ${topic.topicNumber}/${PHP_SYLLABUS_PARTS[topic.partId - 1].topics.length}</span>
+            </div>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white mt-1">${escapeHtml(topic.title)}</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="slidePrevBtn" type="button" ${!prevT ? "disabled" : ""}
+              class="px-3 py-2 rounded-xl text-xs font-bold bg-slatebg-850 hover:bg-slatebg-800 disabled:opacity-40 border border-slate-700 text-slate-200">
+              ← আগের টপিক
+            </button>
+            <select id="slideStatusSelect" class="px-2.5 py-2 rounded-xl text-xs font-bold bg-slatebg-950 border border-violet-500/50 text-cyan-300">
+              ${STATUS_LEVELS.map((lvl) => `<option value="${lvl}" ${currentStatus === lvl ? "selected" : ""}>${lvl}</option>`).join("")}
+            </select>
+            <button id="slideNextBtn" type="button" ${!nextT ? "disabled" : ""}
+              class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 disabled:opacity-40 text-slate-950">
+              পরের টপিক →
+            </button>
+          </div>
+        </div>
+
+        <!-- A. Topic Introduction -->
+        <section class="p-5 rounded-2xl bg-slatebg-900 border border-slate-800 space-y-3">
+          <div class="text-violet-300 text-xs font-bold uppercase tracking-wider">A. Topic Introduction</div>
+          <p class="text-xs sm:text-sm text-emerald-300 bg-emerald-950/30 border border-emerald-500/25 px-3.5 py-2 rounded-xl">
+            <strong>Learning Objective:</strong> ${escapeHtml(data.objective)}
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-slate-300">
+            <div class="p-3.5 rounded-xl bg-slatebg-950 border border-slate-800">
+              <strong class="text-white block mb-1">এটি কী?</strong>
+              <p>${data.whatIs}</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slatebg-950 border border-slate-800">
+              <strong class="text-white block mb-1">কেন প্রয়োজন?</strong>
+              <p>${data.whyNeeded}</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slatebg-950 border border-slate-800">
+              <strong class="text-white block mb-1">প্রজেক্টে কোথায় ব্যবহৃত হয়?</strong>
+              <p>${data.whereUsedInProject}</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- B. Detailed Bengali Explanation -->
+        <section class="p-5 rounded-2xl bg-slatebg-900 border border-slate-800 space-y-3">
+          <div class="text-cyan-300 text-xs font-bold uppercase tracking-wider">B. Detailed Bengali Explanation</div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(data.howItWorks)}</p>
+          <pre class="p-3.5 rounded-xl bg-slatebg-950 border border-slate-800 text-xs text-cyan-200 overflow-x-auto"><code>${escapeHtml(data.syntax)}</code></pre>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slatebg-950 border border-slate-800">
+              <strong class="text-amber-300 block mb-1">গুরুত্বপূর্ণ কীওয়ার্ড/সিনট্যাক্স:</strong>
+              <span class="text-slate-300">${escapeHtml(data.keywords)}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slatebg-950 border border-slate-800">
+              <strong class="text-emerald-300 block mb-1">কখন ও কেন ব্যবহার করবেন:</strong>
+              <span class="text-slate-300">${escapeHtml(data.whenAndWhy)}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slatebg-950 border border-slate-800">
+              <strong class="text-rose-300 block mb-1">সাধারণ ভুল:</strong>
+              <span class="text-slate-300">${escapeHtml(data.mistakes)}</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- C. Practical Code Example & D. Line-by-Line Explanation -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="p-5 rounded-2xl bg-slatebg-900 border border-slate-800 space-y-2.5">
+            <div class="text-amber-300 text-xs font-bold uppercase tracking-wider">C. Practical Code Example</div>
+            <pre class="p-3.5 rounded-xl bg-slatebg-950 border border-slate-800 text-xs text-slate-100 overflow-x-auto leading-relaxed"><code>${escapeHtml(data.phpCode)}</code></pre>
+          </div>
+          <div class="p-5 rounded-2xl bg-slatebg-900 border border-slate-800 space-y-2.5">
+            <div class="text-purple-300 text-xs font-bold uppercase tracking-wider">D. Line-by-Line Code Explanation</div>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+              ${data.lineByLine.map((ln) => `<li class="p-2.5 rounded-xl bg-slatebg-950 border border-slate-800">${escapeHtml(ln)}</li>`).join("")}
+            </ul>
+          </div>
+        </section>
+
+        <!-- E. Live Output & Honest Execution Notice + F. Interactive Multi-Tab Editor -->
+        <section class="p-5 rounded-2xl bg-slatebg-900 border border-slate-800 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-emerald-300 text-xs font-bold uppercase tracking-wider">
+              E. Live Output &amp; F. Interactive Code Editor (PHP / HTML / CSS / JS / SQL)
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="runWorkshopBtn" type="button"
+                class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold">
+                ▶ Run Code
+              </button>
+              <button id="copyWorkshopBtn" type="button"
+                class="px-3 py-1.5 rounded-xl bg-slatebg-800 hover:bg-slatebg-700 border border-slate-700 text-slate-200 text-xs font-semibold">
+                📋 Copy Code
+              </button>
+              <button id="resetWorkshopBtn" type="button"
+                class="px-3 py-1.5 rounded-xl bg-slatebg-800 hover:bg-slatebg-700 border border-slate-700 text-amber-300 text-xs font-semibold">
+                ↺ Reset Code
+              </button>
+            </div>
+          </div>
+
+          <!-- Honest PHP Server Limitation Notice -->
+          <div class="p-3 rounded-xl bg-amber-950/35 border border-amber-500/35 text-xs text-amber-200 leading-relaxed">
+            <strong>সার্ভার এক্সিকিউশন নোট:</strong> স্ট্যাটিক ব্রাউজার <code>&lt;iframe&gt;</code> সরাসরি সার্ভার-সাইড PHP কোড এক্সিকিউট করতে পারে না। নিচের <strong>Output Panel</strong>-এ PHP-এর প্রত্যাশিত আউটপুট দেখানো হয়েছে এবং <strong>Client Preview</strong>-তে HTML/CSS/JS রান হয়। আসল PHP চালানোর জন্য XAMPP/Apache চালু করে ফাইলটি <code>localhost</code> বা <code>php -S localhost:8000</code> দিয়ে রান করুন।
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Editor Tabs -->
+            <div class="rounded-xl bg-slatebg-950 border border-slate-800 overflow-hidden flex flex-col">
+              <div class="flex flex-wrap items-center gap-1 p-2 bg-slatebg-900 border-b border-slate-800">
+                ${["php", "html", "css", "js", "sql"].map((tab) => `
+                  <button type="button" data-ed-tab="${tab}" id="edTab_${tab}"
+                    class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold ${
+                      editorBuffers.activeTab === tab
+                        ? "bg-violet-600 text-white"
+                        : "bg-slatebg-850 text-slate-300 hover:text-white"
+                    }">
+                    ${tab.toUpperCase()}
+                  </button>
+                `).join("")}
+              </div>
+              <textarea id="workshopEditorArea" rows="12" spellcheck="false"
+                class="code-box w-full flex-1 p-3.5 bg-slatebg-950 text-slate-100 text-xs leading-relaxed outline-none resize-y"></textarea>
+            </div>
+
+            <!-- Output Panel + Error Panel + Client Preview -->
+            <div class="space-y-3 flex flex-col">
+              <div class="rounded-xl bg-slatebg-950 border border-slate-800 p-3 space-y-1">
+                <div class="text-[11px] font-bold text-emerald-400">Output Panel (Expected PHP / Simulation Output)</div>
+                <pre id="workshopOutputPanel" class="text-xs text-slate-100 whitespace-pre-wrap max-h-32 overflow-y-auto">${escapeHtml(data.expectedOutput)}</pre>
+              </div>
+
+              <div class="rounded-xl bg-slatebg-950 border border-slate-800 p-3 space-y-1">
+                <div class="text-[11px] font-bold text-rose-400">Error Panel (Syntax / Logic / Server Check)</div>
+                <pre id="workshopErrorPanel" class="text-xs text-rose-200 whitespace-pre-wrap max-h-24 overflow-y-auto">কোনো সিনট্যাক্স সতর্কতা নেই।</pre>
+              </div>
+
+              <div class="rounded-xl bg-slatebg-950 border border-slate-800 overflow-hidden flex-1 min-h-[120px]">
+                <div class="px-3 py-1 bg-slatebg-900 border-b border-slate-800 text-[11px] text-slate-400">Client HTML/CSS/JS Preview</div>
+                <iframe id="workshopClientFrame" sandbox="allow-scripts" class="w-full h-28 bg-slatebg-950"></iframe>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- G. Hands-on Practice (3 Levels + Hints + Code Review Checker) -->
+        <section class="p-5 rounded-2xl bg-slatebg-900 border border-slate-800 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-indigo-300 text-xs font-bold uppercase tracking-wider">
+              G. Hands-on Practice (Beginner / Intermediate / Challenge) &amp; Code Review
+            </div>
+            <button id="showSlideHintBtn" type="button"
+              class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-semibold">
+              💡 Hint দেখুন (${pSub.hints}/${data.hints.length})
+            </button>
+          </div>
+
+          <div id="slideHintsList" class="space-y-1.5">
+            ${data.hints.slice(0, pSub.hints).map((h) => `
+              <div class="p-2.5 rounded-xl bg-amber-950/30 border border-amber-500/30 text-xs text-amber-200">${escapeHtml(h)}</div>
+            `).join("")}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-300">
+            <div class="p-3 rounded-xl bg-slatebg-950 border border-slate-800">
+              <strong class="text-emerald-400 block mb-1">1. Beginner</strong>
+              <span>${escapeHtml(topic.title)} দিয়ে একটি সহজ PHP স্টেটমেন্ট বা ভেরিয়েবল প্র্যাকটিস করুন।</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slatebg-950 border border-slate-800">
+              <strong class="text-cyan-400 block mb-1">2. Intermediate</strong>
+              <span>একটি অ্যারে বা শর্তের সাথে ${escapeHtml(topic.title)} যুক্ত করুন।</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slatebg-950 border border-slate-800">
+              <strong class="text-purple-400 block mb-1">3. Challenge</strong>
+              <span>LMS প্রজেক্টের কোনো একটি ফিচারের সাথে এটি যুক্ত করার লজিক লিখুন।</span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-xs font-semibold text-slate-300">আপনার অনুশীলনের PHP কোড লিখুন ও Code Review নিন:</label>
+            <textarea id="learnerCodeInput" rows="5" spellcheck="false" placeholder="<?php\n// এখানে আপনার কোড লিখুন...\n?>"
+              class="code-box w-full p-3 rounded-xl bg-slatebg-950 border border-slate-700 text-xs text-slate-100 outline-none">${escapeHtml(pSub.code)}</textarea>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="reviewLearnerCodeBtn" type="button"
+                class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold">
+                🔍 কোড রিভিউ ও সেভ করুন
+              </button>
+            </div>
+            <div id="codeReviewFeedback" class="text-xs text-slate-300"></div>
+          </div>
+        </section>
+
+        <!-- H. Knowledge Check Quiz -->
+        <section class="p-5 rounded-2xl bg-slatebg-900 border border-slate-800 space-y-3">
+          <div class="text-emerald-300 text-xs font-bold uppercase tracking-wider">H. Knowledge Check</div>
+          ${data.quiz.map((qItem, idx) => `
+            <div class="p-3.5 rounded-xl bg-slatebg-950 border border-slate-800 space-y-2">
+              <p class="text-xs sm:text-sm font-semibold text-white">
+                <span class="text-cyan-300 font-mono mr-1">[${escapeHtml(qItem.type)}]</span>
+                ${idx + 1}. ${escapeHtml(qItem.q)}
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                ${qItem.opts.map((opt, oIdx) => `
+                  <label class="flex items-center gap-2 p-2 rounded-lg bg-slatebg-900 border border-slate-800 text-xs text-slate-200 cursor-pointer">
+                    <input type="radio" name="phpq_${idx}" value="${oIdx}" class="accent-violet-500" />
+                    <span>${escapeHtml(opt)}</span>
+                  </label>
+                `).join("")}
+              </div>
+            </div>
+          `).join("")}
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <button id="checkPhpQuizBtn" type="button"
+              class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold">
+              উত্তর যাচাই করুন
+            </button>
+            <span id="phpQuizResultMsg" class="text-xs sm:text-sm font-semibold text-cyan-300"></span>
+          </div>
+        </section>
+
+        <!-- I. Project Integration & J. Completion Checklist -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="p-5 rounded-2xl bg-slatebg-900 border border-slate-800 space-y-2 text-xs sm:text-sm text-slate-300">
+            <div class="text-amber-300 text-xs font-bold uppercase tracking-wider">I. Project Integration</div>
+            <p><strong>Target File:</strong> <code class="text-cyan-300">${escapeHtml(data.projectFile)}</code></p>
+            <p><strong>কোড কোথায় থাকবে:</strong> ${escapeHtml(data.projectPlacement)}</p>
+            <p><strong>কীভাবে যুক্ত হবে:</strong> ${escapeHtml(data.projectConnect)}</p>
+            <p><strong>টেস্টিং পদ্ধতি:</strong> ${escapeHtml(data.projectTest)}</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slatebg-900 border border-slate-800 space-y-2.5 text-xs sm:text-sm text-slate-300">
+            <div class="text-emerald-300 text-xs font-bold uppercase tracking-wider">J. Completion Checklist</div>
+            <p class="text-xs text-slate-400">নিচের ধাপগুলো সম্পন্ন করে স্ট্যাটাসকে <strong>Completed</strong> বা <strong>Mastered</strong> করুন:</p>
+            <ul class="space-y-1.5 text-xs">
+              <li>☑ ১. বাংলা ব্যাখ্যা ও কীওয়ার্ড বুঝেছি</li>
+              <li>☑ ২. উদাহরণ কোড ও এডিটরে অনুশীলন করেছি</li>
+              <li>☑ ৩. Hands-on Practice ও কুইজ চেষ্টা করেছি</li>
+              <li>☑ ৪. LMS প্রজেক্টে কীভাবে ব্যবহৃত হবে তা বুঝেছি</li>
+            </ul>
+          </div>
+        </section>
+      `;
+
+      syncWorkshopEditorTab();
+      runWorkshopSimulation();
+
+      // Bind slide interactions
+      document.getElementById("slidePrevBtn")?.addEventListener("click", () => {
+        if (!prevT) return;
+        state.activeTopicId = prevT.id;
+        openParts.add(prevT.partId);
+        saveWorkshopState();
+        renderSidebar();
+        renderTopicSlideView();
+      });
+
+      document.getElementById("slideNextBtn")?.addEventListener("click", () => {
+        if (!nextT) return;
+        state.activeTopicId = nextT.id;
+        openParts.add(nextT.partId);
+        saveWorkshopState();
+        renderSidebar();
+        renderTopicSlideView();
+      });
+
+      document.getElementById("slideStatusSelect")?.addEventListener("change", (e) => {
+        state.topicStatus[topic.id] = e.target.value;
+        saveWorkshopState();
+        renderSidebar();
+        showBanner(`"${topic.title}" স্ট্যাটাস "${e.target.value}" সেভ হয়েছে।`, "success");
+      });
+
+      document.querySelectorAll("[data-ed-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const area = document.getElementById("workshopEditorArea");
+          if (area) editorBuffers[editorBuffers.activeTab] = area.value;
+          editorBuffers.activeTab = btn.dataset.edTab;
+          syncWorkshopEditorTab();
+        });
+      });
+
+      document.getElementById("workshopEditorArea")?.addEventListener("input", (e) => {
+        editorBuffers[editorBuffers.activeTab] = e.target.value;
+      });
+
+      document.getElementById("runWorkshopBtn")?.addEventListener("click", () => {
+        const area = document.getElementById("workshopEditorArea");
+        if (area) editorBuffers[editorBuffers.activeTab] = area.value;
+        runWorkshopSimulation();
+      });
+
+      document.getElementById("copyWorkshopBtn")?.addEventListener("click", () => {
+        const area = document.getElementById("workshopEditorArea");
+        const txt = area ? area.value : editorBuffers[editorBuffers.activeTab] || "";
+        const helper = document.createElement("textarea");
+        helper.value = txt;
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          document.execCommand("copy");
+          showBanner("কোড ক্লিপবোর্ডে কপি করা হয়েছে!", "success");
+        } catch (err) {
+          showBanner("কপি করা সম্ভব হয়নি।", "warn");
+        }
+        document.body.removeChild(helper);
+      });
+
+      document.getElementById("resetWorkshopBtn")?.addEventListener("click", () => {
+        editorBuffers.php = editorBuffers.defaults.php;
+        editorBuffers.html = editorBuffers.defaults.html;
+        editorBuffers.css = editorBuffers.defaults.css;
+        editorBuffers.js = editorBuffers.defaults.js;
+        editorBuffers.sql = editorBuffers.defaults.sql;
+        syncWorkshopEditorTab();
+        runWorkshopSimulation();
+        showBanner("কোড ডিফল্ট অবস্থায় রিসেট করা হয়েছে।", "info");
+      });
+
+      document.getElementById("showSlideHintBtn")?.addEventListener("click", () => {
+        const cur = state.practiceSubmissions[topic.id] || { code: "", hints: 0 };
+        if (cur.hints < data.hints.length) {
+          cur.hints += 1;
+          state.practiceSubmissions[topic.id] = cur;
+          saveWorkshopState();
+          renderTopicSlideView();
+        } else {
+          showBanner("সব Hint দেখানো হয়েছে।", "info");
+        }
+      });
+
+      document.getElementById("reviewLearnerCodeBtn")?.addEventListener("click", () => {
+        const codeVal = document.getElementById("learnerCodeInput")?.value || "";
+        const cur = state.practiceSubmissions[topic.id] || { code: "", hints: 0 };
+        cur.code = codeVal;
+        state.practiceSubmissions[topic.id] = cur;
+        if (getTopicStatus(topic.id) === "Not Started" || getTopicStatus(topic.id) === "Learning") {
+          state.topicStatus[topic.id] = "Practicing";
+        }
+        saveWorkshopState();
+        renderSidebar();
+
+        const fb = document.getElementById("codeReviewFeedback");
+        const issues = [];
+        if (!codeVal.trim()) {
+          issues.push("• আপনি এখনো কোনো কোড লেখেননি। অন্তত একটি <?php ... ?> ব্লক লিখে চেষ্টা করুন।");
+        } else {
+          if (!codeVal.includes("<?php")) {
+            issues.push("• PHP কোড শুরু করতে '<?php' ওপেনিং ট্যাগ যুক্ত করা উচিত।");
+          }
+          if (/mysql_connect\s*\(/i.test(codeVal)) {
+            issues.push("• পুরনো mysql_* ফাংশন ব্যবহার করবেন না; PDO বা MySQLi Prepared Statements ব্যবহার করুন।");
+          }
+          if (/SELECT\s+.*\$\_/i.test(codeVal) || /INSERT\s+.*\$\_/i.test(codeVal)) {
+            issues.push("• Security সতর্কতা: সরাসরি $_GET বা $_POST ভেরিয়েবল SQL কোয়েরিতে যুক্ত করবেন না; Prepared Statements ব্যবহার করুন।");
+          }
+        }
+
+        if (issues.length === 0) {
+          fb.innerHTML = `<div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-emerald-200">
+            <strong>ভালো হয়েছে!</strong> প্রাথমিক সিনট্যাক্স ও সিকিউরিটি চেক ঠিক আছে। আপনার কোড সংরক্ষিত হয়েছে এবং স্ট্যাটাস <strong>Practicing</strong> করা হয়েছে।
+          </div>`;
+        } else {
+          fb.innerHTML = `<div class="p-3 rounded-xl bg-amber-950/40 border border-amber-500/40 text-amber-200 space-y-1">
+            <strong>কোড রিভিউ নোট:</strong><br/>${issues.map((i) => escapeHtml(i)).join("<br/>")}
+          </div>`;
+        }
+      });
+
+      document.getElementById("checkPhpQuizBtn")?.addEventListener("click", () => {
+        let score = 0;
+        let allAnswered = true;
+        data.quiz.forEach((qItem, idx) => {
+          const checked = document.querySelector(`input[name="phpq_${idx}"]:checked`);
+          if (!checked) {
+            allAnswered = false;
+            return;
+          }
+          if (Number(checked.value) === qItem.ans) score += 1;
+        });
+
+        const msgEl = document.getElementById("phpQuizResultMsg");
+        if (!allAnswered) {
+          msgEl.className = "text-xs sm:text-sm font-semibold text-amber-300";
+          msgEl.textContent = "অনুগ্রহ করে সব প্রশ্নের উত্তর দিন।";
+          return;
+        }
+        msgEl.className = score === data.quiz.length
+          ? "text-xs sm:text-sm font-bold text-emerald-400"
+          : "text-xs sm:text-sm font-semibold text-cyan-300";
+        msgEl.textContent = `আপনার কুইজ স্কোর: ${score}/${data.quiz.length}`;
+      });
+    }
+
+    function syncWorkshopEditorTab() {
+      const area = document.getElementById("workshopEditorArea");
+      if (area) area.value = editorBuffers[editorBuffers.activeTab] || "";
+      ["php", "html", "css", "js", "sql"].forEach((t) => {
+        const btn = document.getElementById(`edTab_${t}`);
+        if (!btn) return;
+        btn.className = editorBuffers.activeTab === t
+          ? "px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-violet-600 text-white"
+          : "px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-slatebg-850 text-slate-300 hover:text-white";
+      });
+    }
+
+    function runWorkshopSimulation() {
+      const outPanel = document.getElementById("workshopOutputPanel");
+      const errPanel = document.getElementById("workshopErrorPanel");
+      const frame = document.getElementById("workshopClientFrame");
+      if (!outPanel || !errPanel || !frame) return;
+
+      const phpCode = editorBuffers.php || "";
+      const errs = [];
+      if (phpCode.includes("<?php") && !phpCode.includes("?>")) {
+        errs.push("Notice: '<?php' খোলা হয়েছে; শেষে '?>' দেওয়া ভালো (ফাইলে শুধু PHP থাকলে '?>' বাদ দেওয়া যায়)।");
+      }
+      if (/\$[0-9]/.test(phpCode)) {
+        errs.push("Parse Error: PHP ভেরিয়েবলের নাম সংখ্যা দিয়ে শুরু হতে পারে না।");
+      }
+
+      errPanel.textContent = errs.length ? errs.join("\n") : "কোনো সিনট্যাক্স সতর্কতা নেই (প্রকৃত PHP আউটপুট লোকাল সার্ভারে যাচাই করুন)।";
+
+      // Extract simple echo strings if user edited echo lines
+      const echoMatches = [...phpCode.matchAll(/echo\s+["']([^"']+)["']\s*;/g)].map((m) => m[1]);
+      if (echoMatches.length > 0) {
+        outPanel.textContent = "[Edited echo Preview]\n" + echoMatches.join("\n");
+      } else {
+        outPanel.textContent = "[Expected PHP Output]\n" + (buildPhpTopicContent(getTopicObj(state.activeTopicId)).expectedOutput || "");
+      }
+
+      frame.srcdoc = `<!DOCTYPE html><html><head><style>${editorBuffers.css || ""}</style></head><body>${editorBuffers.html || ""}<script>${editorBuffers.js || ""}<\/script></body></html>`;
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. VIEW ROUTER & GLOBAL EVENT LISTENERS
+    // -------------------------------------------------------------------------
+    function refreshHeaderProgress() {
+      const done = ALL_PHP_TOPICS.filter((t) => {
+        const s = getTopicStatus(t.id);
+        return s === "Completed" || s === "Mastered";
+      }).length;
+      const pct = Math.round((done / ALL_PHP_TOPICS.length) * 100);
+      const txt = document.getElementById("topProgressText");
+      const bar = document.getElementById("topProgressBar");
+      if (txt) txt.textContent = `${pct}%`;
+      if (bar) bar.style.width = `${pct}%`;
+    }
+
+    function renderCurrentWorkshopView() {
+      refreshHeaderProgress();
+      renderSidebar();
+      if (state.activeView === "slide") renderTopicSlideView();
+      else if (state.activeView === "tracker") renderTrackerView();
+      else if (state.activeView === "roadmap") renderRoadmapView();
+      else renderDashboardView();
+    }
+
+    document.getElementById("toggleSidebarBtn")?.addEventListener("click", () => {
+      const sb = document.getElementById("sidebar");
+      const bd = document.getElementById("sidebarBackdrop");
+      const hidden = sb.classList.contains("hidden");
+      sb.classList.toggle("hidden", !hidden);
+      bd.classList.toggle("hidden", !hidden);
+    });
+
+    document.getElementById("sidebarBackdrop")?.addEventListener("click", () => {
+      document.getElementById("sidebar").classList.add("hidden");
+      document.getElementById("sidebarBackdrop").classList.add("hidden");
+    });
+
+    document.getElementById("dismissBannerBtn")?.addEventListener("click", () => {
+      document.getElementById("statusBanner").classList.add("hidden");
+    });
+
+    document.getElementById("sidebarSearchInput")?.addEventListener("input", (e) => {
+      sidebarFilter = e.target.value || "";
+      renderSidebar();
+    });
+
+    ["parts", "stages", "exams"].forEach((t) => {
+      document.getElementById(
+        t === "parts" ? "sbTabParts" : t === "stages" ? "sbTabStages" : "sbTabExams"
+      )?.addEventListener("click", () => {
+        sidebarTab = t;
+        renderSidebar();
+      });
+    });
+
+    document.getElementById("resetAllProgressBtn")?.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadWorkshopState();
+      renderCurrentWorkshopView();
+      showBanner("সব প্রোগ্রেস রিসেট করা হয়েছে।", "warn");
+    });
+
+    document.addEventListener("click", (e) => {
+      const viewBtn = e.target.closest("[data-view-switch]");
+      if (viewBtn) {
+        state.activeView = viewBtn.dataset.viewSwitch;
+        saveWorkshopState();
+        renderCurrentWorkshopView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const partToggle = e.target.closest("[data-toggle-part]");
+      if (partToggle) {
+        const pid = Number(partToggle.dataset.togglePart);
+        if (openParts.has(pid)) openParts.delete(pid);
+        else openParts.add(pid);
+        renderSidebar();
+        return;
+      }
+
+      const topicBtn = e.target.closest("[data-select-topic]");
+      if (topicBtn) {
+        const tid = topicBtn.dataset.selectTopic;
+        const tp = getTopicObj(tid);
+        state.activeTopicId = tid;
+        state.activeView = "slide";
+        openParts.add(tp.partId);
+        saveWorkshopState();
+        renderCurrentWorkshopView();
+        if (window.innerWidth < 1024) {
+          document.getElementById("sidebar").classList.add("hidden");
+          document.getElementById("sidebarBackdrop").classList.add("hidden");
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const roadBtn = e.target.closest("[data-go-roadmap]");
+      if (roadBtn) {
+        state.activeView = "roadmap";
+        saveWorkshopState();
+        renderCurrentWorkshopView();
+        return;
+      }
+
+      const examBtn = e.target.closest("[data-go-dashboard-exams]");
+      if (examBtn) {
+        state.activeView = "dashboard";
+        saveWorkshopState();
+        renderCurrentWorkshopView();
+        document.getElementById("finalTestsSection")?.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
+    // Initial render
+    renderCurrentWorkshopView();
+  </script>
+</body>
+</html>
